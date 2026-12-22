@@ -84,10 +84,11 @@ outputs:
       run_exports:
         - {{ pin_subpackage("xraylib", max_pin="x") }}
     files:
-      - lib/python*/site-packages/xraylib*    # [unix]
-      - lib/python*/site-packages/_xraylib*   # [unix]
-      - Lib/site-packages/xraylib*            # [win]
-      - Lib/site-packages/_xraylib*           # [win]
+      # Python >=3.15 on Windows uses lib/python/site-packages (CFEP-27)
+      - lib/python*/site-packages/xraylib*    # [unix or (win and py>=315)]
+      - lib/python*/site-packages/_xraylib*   # [unix or (win and py>=315)]
+      - Lib/site-packages/xraylib*            # [win and py<315]
+      - Lib/site-packages/_xraylib*           # [win and py<315]
     requirements:
       build:
         - python                                 # [build_platform != target_platform]
